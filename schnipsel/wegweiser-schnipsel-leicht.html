@@ -1,0 +1,353 @@
+<!-- Lerncoaching-Wegweiser OGW: Code-Schnipsel für eine bestehende Seite. Ohne html/head/body. Stil und Skript wirken nur innerhalb des Wegweisers (Shadow DOM). -->
+<div id="lcw-wegweiser"><p>Der Lerncoaching-Wegweiser braucht JavaScript und einen aktuellen Browser.</p></div>
+<template id="lcw-vorlage"><style>
+:host{all:initial;display:block;--bg:#f7f1e3;--ink:#1d3a40;--muted:#55686b;--petrol:#1f5a66;--gold:#d4a72c;--card:#fffdf7;--line:#e3d6b4;--sel:#fbefc9;--warn:#8a3b12;--warnbg:#fde9dc}
+*{box-sizing:border-box;margin:0;padding:0}
+
+.lcw{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:17px}
+header{background:var(--petrol);color:#fff;border-bottom:5px solid var(--gold)}
+.bar{max-width:760px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.bar img{height:44px;width:auto;border-radius:8px;background:#fff}
+.bar .name{font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.1rem;line-height:1.15}
+.bar .name small{display:block;font-weight:400;text-transform:none;letter-spacing:0;font-size:.8rem;opacity:.85}
+.bar button{margin-left:auto;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:8px;padding:7px 11px;font-size:.85rem;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:22px 18px 60px}
+h2,h3,h4{font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;font-weight:800;line-height:1.2;letter-spacing:.02em}
+h2{font-size:1.7rem;text-transform:uppercase;margin-bottom:6px}
+h3{font-size:1.25rem;text-transform:uppercase;margin:26px 0 10px}
+h4{font-size:1.2rem}
+p{margin-bottom:10px}
+.lead{color:var(--muted);margin-bottom:16px}
+.steps{display:flex;gap:6px;margin-bottom:16px}
+.steps i{height:6px;flex:1;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--gold)}
+.opts{display:grid;gap:10px;margin:14px 0 18px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit;color:inherit;cursor:pointer;min-height:54px}
+.opt:hover,.opt:focus-visible{border-color:var(--gold);background:var(--sel);outline:none}
+.opt .ic{font-size:1.4rem;line-height:1;flex:none}
+.opt small{display:block;color:var(--muted);font-size:.85rem}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);border:0;border-radius:12px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;border:2px solid var(--petrol);color:var(--petrol)}
+.btn:focus-visible,.bar button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.back{background:none;border:0;color:var(--petrol);font:inherit;cursor:pointer;padding:6px 0;margin-bottom:8px;text-decoration:underline}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card.main{border-color:var(--gold)}
+.tag{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--petrol);margin-bottom:2px}
+.step{background:var(--sel);border-radius:10px;padding:12px 14px;margin:12px 0}
+.step b{display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.note{font-size:.9rem;color:var(--muted)}
+.vid{display:block;position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#1f5a66,#3b8c8c);color:#fff;text-decoration:none;margin:12px 0;aspect-ratio:16/9;max-width:420px}
+.vid img{width:100%;height:100%;object-fit:cover;display:block}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center}
+.vid .play span{width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.vid .play span::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);font-size:.85rem;padding:6px 10px}
+.gfx{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in;margin:12px 0 4px}
+.gfx img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+details{margin-bottom:12px}
+details>summary{cursor:pointer;font-weight:700;padding:14px 16px;background:var(--card);border:2px solid var(--line);border-radius:12px;list-style-position:inside}
+details[open]>summary{border-radius:12px 12px 0 0;border-bottom:0}
+details>.in{background:var(--card);border:2px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:4px 16px 16px}
+.help{background:var(--warnbg);border:2px solid #e9b99b;border-radius:14px;padding:18px;margin-bottom:18px}
+.help h4{color:var(--warn);margin-bottom:8px}
+.help ul,.card ul,.card ol{margin:6px 0 10px 22px}
+.help li,.card li{margin-bottom:6px}
+a{color:var(--petrol)}
+h2:focus{outline:none}
+pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:.9rem;margin:8px 0}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px}
+.scale button{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 6px;font:inherit;font-size:.9rem;color:inherit;cursor:pointer;min-height:58px}
+.scale button:hover,.scale button:focus-visible{border-color:var(--gold);background:var(--sel);outline:none}
+.list{display:grid;gap:8px}
+.list button{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer}
+.list button:hover,.list button:focus-visible{border-color:var(--gold);outline:none}
+footer{max-width:760px;margin:0 auto;padding:0 18px 40px;font-size:.85rem;color:var(--muted)}
+footer details>summary{font-weight:600;padding:8px 0;background:none;border:0}
+footer details>.in{background:none;border:0;padding:0 0 8px}
+footer li{margin:0 0 6px 20px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:2147483000;padding:10px;cursor:zoom-out}
+#lb.on{display:grid}
+#lb img{max-width:100%;max-height:92vh;border-radius:6px}
+#lb button{position:absolute;top:10px;right:12px;background:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+@media (max-width:480px){.lcw{font-size:16px}h2{font-size:1.45rem}.scale{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:no-preference){main{animation:f .2s ease}}@keyframes f{from{opacity:.4}to{opacity:1}}
+</style><div class="lcw"><header><div class="bar"><div class="name">Lerncoaching-Wegweiser<small>Oberstufe Widnau</small></div><button type="button" id="home">Neu starten</button></div></header>
+<main id="app" aria-live="polite"></main>
+<footer>
+<p>Der Wegweiser speichert nichts. Die Antworten bleiben auf diesem Gerät und sind weg, sobald die Seite geschlossen wird. Der Wegweiser ersetzt kein Gespräch und stellt keine Diagnose.</p>
+<details><summary>Quellen</summary><div class="in">
+<p><b>Grundlagen der Videos und Texte</b></p><ul>
+<li>Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., &amp; Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. Psychological Bulletin, 132(3), 354–380.</li>
+<li>De Shazer, S. (2022). Der Dreh: Überraschende Wendungen und Lösungen in der Kurzzeittherapie (15. Auflage). Carl-Auer.</li>
+<li>Dweck, C., &amp; Neubauer, J. (2025). Selbstbild: Wie unser Denken Erfolge oder Niederlagen bewirkt (8. Auflage). Piper.</li>
+<li>Mayer, R. E. (2001). Multimedia Learning. Cambridge University Press.</li>
+<li>Nicolaisen, T., &amp; Vonaesch, C. (2024). Skript: Lerncoaching. CAS Lerncoaching, PHTG Kreuzlingen [Vorlesungsunterlagen].</li>
+<li>Rietzler, S., &amp; Grolimund, F. (2024). Clever lernen (2., aktualisierte Auflage). Hogrefe.</li>
+<li>Siegel, D. J. (2022). Aufruhr im Kopf: Was während der Pubertät im Gehirn unserer Kinder passiert und wie wir sie durch diese Zeit begleiten können. mvg Verlag.</li>
+<li>Storch, M., Krause, F., &amp; Weber, J. (2022). Selbstmanagement – ressourcenorientiert: Theoretische Grundlagen und Trainingsmanual für die Arbeit mit dem Zürcher Ressourcen Modell (7., überarbeitete Auflage). Hogrefe.</li>
+<li>Sweller, J. (2011). Cognitive Load Theory. In Psychology of Learning and Motivation (Bd. 55, S. 37–76). Elsevier.</li>
+<li>Ward, A. F., Duke, K., Gneezy, A., &amp; Bos, M. W. (2017). Brain Drain: The Mere Presence of One’s Own Smartphone Reduces Available Cognitive Capacity. Journal of the Association for Consumer Research, 2(2), 140–154. Eine Wiederholung der Studie hat das Ergebnis nicht bestätigt (siehe Ruiz Pardo &amp; Minda, 2022).</li>
+<li>Watzlawick, P., Weakland, J. H., &amp; Fisch, R. (2020). Lösungen: Zur Theorie und Praxis menschlichen Wandels (9. Auflage). Hogrefe.</li>
+</ul>
+<p><b>Zusätzlich für den Wegweiser geprüft</b></p><ul>
+<li>Arain, M., u. a. (2013). Maturation of the adolescent brain. Neuropsychiatric Disease and Treatment, 9, 449–461.</li>
+<li>Chang, A.-M., Aeschbach, D., Duffy, J. F., &amp; Czeisler, C. A. (2015). Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness. PNAS, 112(4), 1232–1237.</li>
+<li>Dweck, C. (2014). The power of believing that you can improve [TED-Vortrag].</li>
+<li>Ruiz Pardo, A. C., &amp; Minda, J. P. (2022). Reexamining the “brain drain” effect: A replication of Ward et al. (2017). Acta Psychologica, 230, 103717.</li>
+</ul>
+<p><b>Bilder und Videos</b></p><ul>
+<li>Videos und Texte: Lerncoaches der Oberstufe Widnau.</li>
+<li>Grafiken und Vorschaubilder: erstellt mit Gemini (Google, 2026).</li>
+</ul></div></details>
+</footer>
+<div id="lb" role="dialog" aria-label="Grafik gross"><button type="button">Schliessen</button><img alt=""></div></div></template>
+<script>
+(function(){
+"use strict";
+var host=document.getElementById('lcw-wegweiser'), tpl=document.getElementById('lcw-vorlage');
+if(!host||!tpl||host.shadowRoot||!host.attachShadow)return;
+var root=host.attachShadow({mode:'open'});
+root.appendChild(tpl.content.cloneNode(true));
+
+const BILDPFAD="/BILDPFAD-HIER-EINSETZEN/"; const IMG={};IMG["uebersicht"]=BILDPFAD+"uebersicht.jpg";IMG["n2"]=BILDPFAD+"grafik02.jpg";IMG["n3"]=BILDPFAD+"grafik03.jpg";IMG["n4"]=BILDPFAD+"grafik04.jpg";IMG["n5"]=BILDPFAD+"grafik05.jpg";IMG["n6"]=BILDPFAD+"grafik06.jpg";IMG["n7"]=BILDPFAD+"grafik07.jpg";IMG["n8"]=BILDPFAD+"grafik08.jpg";IMG["n9"]=BILDPFAD+"grafik09.jpg";IMG["n10"]=BILDPFAD+"grafik10.jpg";IMG["n11"]=BILDPFAD+"grafik11.jpg";IMG["n12"]=BILDPFAD+"grafik12.jpg";IMG["n13"]=BILDPFAD+"grafik13.jpg";IMG["n14"]=BILDPFAD+"grafik14.jpg";IMG["n15"]=BILDPFAD+"grafik15.jpg";IMG["n16"]=BILDPFAD+"grafik16.jpg";IMG["thumb1"]=BILDPFAD+"video01.jpg";IMG["thumb2"]=BILDPFAD+"video02.jpg";IMG["thumb3"]=BILDPFAD+"video03.jpg";IMG["thumb4"]=BILDPFAD+"video04.jpg";IMG["thumb5"]=BILDPFAD+"video05.jpg";IMG["thumb6"]=BILDPFAD+"video06.jpg";IMG["thumb7"]=BILDPFAD+"video07.jpg";IMG["thumb8"]=BILDPFAD+"video08.jpg";IMG["thumb9"]=BILDPFAD+"video09.jpg";IMG["thumb10"]=BILDPFAD+"video10.jpg";IMG["thumb11"]=BILDPFAD+"video11.jpg";IMG["thumb12"]=BILDPFAD+"video12.jpg";IMG["thumb13"]=BILDPFAD+"video13.jpg";IMG["thumb14"]=BILDPFAD+"video14.jpg";IMG["thumb15"]=BILDPFAD+"video15.jpg";IMG["thumb16"]=BILDPFAD+"video16.jpg";
+const LINK_SSA="https://www.schule-widnau.ch/schulsozialarbeit";
+const PLAYLIST="https://www.youtube.com/playlist?list=PLpCk5fMTC4dQghsKLpuDZewtp1nCzF0gA";
+const PROMPT="Du bist eine freundliche, geduldige Lernbegleitung für Lernende der [Klasse einfügen]. Klasse. Ich lade dir hier ein Foto von meinen Aufgaben hoch. Die Aufgaben, die ich falsch gelöst habe, sind rot markiert.\n\nBitte mach Folgendes:\n1. Fehler-Analyse: Erkläre mir verständlich und ohne Fachchinesisch, welchen Denkfehler ich wahrscheinlich gemacht habe und wie der richtige Weg geht.\n2. Training: Erstelle mir 3 neue Übungsaufgaben, die genau diesem Typ entsprechen, damit ich es üben kann.\n3. Lösung: Gib mir die Lösungen für die neuen Aufgaben erst, wenn ich dich danach frage.";
+
+const T={
+T1:{t:"Was ist Lerncoaching?",v:"MRj9tNku5CI",g:"uebersicht",th:1,
+ s:{tip:"Lerncoaching ist Hilfe zur Selbsthilfe. In 30 bis 45 Minuten schaust du mit einem Lerncoach an, wie du lernst, wie du dich organisierst und was dich motiviert. Einzelne Aufgaben werden dabei nicht erklärt, dafür ist die Nachhilfe da.",step:"Sprich die Fachlehrperson an, bei der es harzt."},
+ e:{tip:"Lerncoaching ist Hilfe zur Selbsthilfe. In 30 bis 45 Minuten klären wir mit Ihrem Kind Ursachen, Strategien und nächste Schritte. Einzelne Aufgaben erklären wir nicht, dafür ist die Nachhilfe da.",step:"Suchen Sie das Gespräch mit der Fachlehrperson oder melden Sie sich über Pupil."}},
+T2:{t:"Handy und Lernplatz",v:"UXFfw-mRQ3U",g:"n2",th:2,
+ s:{tip:"Ein Handy in Sichtweite kann ablenken, auch im Flugmodus. Beim Lernen gehört es deshalb aus dem Zimmer. Auf dem Tisch liegt nur das Material für ein Fach. Vor dem Schlafen bleibt der Bildschirm aus, das Handy lädt ausserhalb deines Zimmers.",step:"Leg heute das Handy in einen anderen Raum, bevor du das Heft öffnest."},
+ e:{tip:"Ein Handy in Sichtweite kann ablenken, auch im Flugmodus. Während der Lernzeit ist es ausser Sicht. Wer leicht abschweift, lernt oft besser am Küchentisch, wenn jemand in der Nähe arbeitet. Für guten Schlaf bleibt der Bildschirm vor dem Zubettgehen aus, das Handy lädt nachts ausserhalb des Kinderzimmers. App-Limits im Gerät ersparen Ihnen das tägliche Ermahnen.",step:"Richten Sie heute gemeinsam einen Ladeplatz ausserhalb des Kinderzimmers ein."}},
+T3:{t:"Verstehen ist noch nicht Können",v:"Hvd6V20ZVMY",g:"n3",th:3,
+ s:{tip:"Lernen hat drei Stufen: verstehen (lesen oder ein Video schauen), merken (Buch zu und aus dem Kopf abrufen) und anwenden (Aufgaben lösen). Wer nach Stufe 1 aufhört, hat Fussball im Fernsehen geschaut und selbst noch keinen Ball getreten.",step:"Mach nach dem Durchlesen das Buch zu und schreib auf, was du noch weisst."},
+ e:{tip:"«Ich hab’s verstanden» ist Stufe 1 von 3. Erst das Abrufen bei geschlossenem Buch und das Lösen von Aufgaben machen daraus Können.",step:"Sagen Sie beim nächsten «Ich hab’s verstanden»: «Super, das war Schritt 1. Jetzt Buch zu, wir machen Schritt 2 und 3.»"}},
+T4:{t:"Fokus finden",v:"rvliuygr-Z8",g:"n4",th:4,
+ s:{tip:"Lerne in Sprints von 15 bis 20 Minuten mit einem sichtbaren Timer. Vor dem Start hilft der Tunnelblick: 30 Sekunden einen Punkt im Raum fixieren. Pack die mühsame Aufgabe zwischen zwei angenehme Dinge, wie den Belag in einem Sandwich.",step:"Stell einen Timer auf 15 Minuten und arbeite nur an einer Aufgabe."},
+ e:{tip:"Hinter «Null Bock» kann Reizüberflutung stecken. Kurze Sprints mit Timer, der Tunnelblick und das Sandwich-Prinzip geben Struktur. Sie sind Coach und geben den Rahmen, die Verantwortung für die Note bleibt bei Ihrem Kind.",step:"Vereinbaren Sie heute einen einzigen Sprint von 20 Minuten, danach ist Ruhe."},
+ x:"Der Wegweiser stellt keine Diagnose. Bei Fragen zu ADHS ist die Klassenlehrperson die erste Anlaufstelle."},
+T5:{t:"Baustelle im Kopf",v:"k4MFS_tJMO4",g:"n5",th:5,
+ s:{tip:"Dein Gehirn wird in der Pubertät umgebaut. Der Teil für Spass ist schon fertig, der Teil fürs Planen bleibt bis etwa Mitte 20 im Rohbau. Feste Zeiten helfen, weil du dann nicht jeden Tag neu mit dir verhandeln musst.",step:"Leg eine feste Startzeit für die Hausaufgaben fest und schreib sie auf einen Zettel am Pult."},
+ e:{tip:"Impulskontrolle ist Trainingssache. Der Bereich fürs Planen reift bis etwa Mitte 20. Solange der innere Bauleiter fehlt, sind Sie das Gerüst. Eine feste Lernzeit ersetzt fehlende Willenskraft.",step:"Legen Sie gemeinsam eine tägliche Hausaufgabenzeit fest, zum Beispiel 17 Uhr."}},
+T6:{t:"Vokabeln lernen",v:"A3WRZUMjAYE",g:"n6",th:6,
+ s:{tip:"Nimm höchstens 3 neue Wörtli auf einmal. Weisst du eines nach 5 Sekunden nicht, schau die Lösung an und frag dich gleich nochmals ab. Sprich laut, schreib jedes Wort einmal richtig aus dem Kopf. Nach 15 Minuten ist Schluss.",step:"Starte heute mit genau 3 Kärtchen und einem Timer."},
+ e:{tip:"Helfen Sie beim Einprägen, das Abfragen kommt später. 3 Kärtchen, die Lösung nach wenigen Sekunden sagen, sofort wiederholen, Timer auf 15 Minuten.",step:"Probieren Sie heute 15 Minuten mit nur 3 Kärtchen."}},
+T7:{t:"KI als Lerncoach",v:"4xt9osy26Jg",g:"n7",th:7,prompt:true,
+ s:{tip:"Streich in einer Prüfung oder Übung deine Fehler rot an, fotografiere das Blatt und gib der KI den Lerncoach-Prompt. Sie erklärt den Denkfehler und baut 3 neue Aufgaben. Die Lösungen gibt sie erst, wenn du danach fragst.",step:"Nimm deine letzte Prüfung und markiere drei Fehler rot."},
+ e:{tip:"KI hilft beim Lernen, wenn sie Fehler erklärt und passende Übungen baut. Lösungen abschreiben bringt nichts.",step:"Schauen Sie mit Ihrem Kind das Video und testen Sie den Prompt an einem Übungsblatt."},
+ x:"Auf dem Foto sollen keine Namen oder persönlichen Angaben stehen. Es gelten die Regeln der Schule zur KI."},
+T8:{t:"Der positive Blick",v:"G6HqANoPVYk",g:"n8",th:8,
+ s:{tip:"«Ich kann das nie» stimmt fast nie. Such wie ein Detektiv die Momente, in denen es geklappt hat, und frag dich, was du da anders gemacht hast.",step:"Schreib heute Abend drei Dinge auf, die beim Lernen funktioniert haben."},
+ e:{tip:"Werden Sie zum Gelingens-Detektiv. Suchen Sie die Ausnahmen, in denen es klappt, und sprechen Sie sie aus, auch erst am Abend.",step:"Sagen Sie heute einen Satz wie «Mir ist aufgefallen, dass du … Das hat mich gefreut.»"}},
+T9:{t:"Notendruck und Ziele",v:"Qc49ve5CdEc",g:"n9",th:9,
+ s:{tip:"Klär zuerst dein eigenes Ziel. Wo stehst du auf einer Skala von 1 bis 10, und mit welchem Wert bist du zufrieden? Wer in der 3. Mannschaft spielen will, trainiert anders als jemand mit Profiziel.",step:"Schreib für ein Fach auf: Wo stehe ich, wo will ich hin, was wäre ein Punkt mehr?"},
+ e:{tip:"Bevor Sie Massnahmen planen, fragen Sie nach dem Ziel Ihres Kindes. Lösungen greifen erst, wenn Ihr Kind selbst etwas verändern will.",step:"Fragen Sie heute Abend: «Auf einer Skala von 1 bis 10, wie läuft es deiner Meinung nach in der Schule? Und mit welchem Wert bist du zufrieden?» Hören Sie danach nur zu."}},
+T10:{t:"Aktives Zuhören",v:"mYmk2MENhNM",g:"n10",th:11,
+ s:{tip:"Eltern wollen oft sofort eine Lösung liefern. Sag ihnen, was du gerade brauchst: «Ich will es nur erzählen» oder «Ich brauche eine Idee».",step:"Fang das nächste Gespräch mit dem Satz an: «Kannst du mir kurz zuhören, ohne Tipps?»"},
+ e:{tip:"Menschen wollen sich zuerst verstanden fühlen. Lassen Sie bei Frust die Lösung weg und fragen Sie nach.",step:"Fragen Sie beim nächsten Frust: «Oh nein, erzähl mal. Wie war das für dich?»"}},
+T11:{t:"Wenn es beim Lernen knallt",v:"rdBP9qoCtQc",g:"n11",th:10,
+ s:{tip:"Wenn der Streit hochkocht, hilft kein weiteres Argument. Sag «Ich brauche 20 Minuten» und geh ohne Handy raus. Geredet wird später, wenn alle ruhig sind.",step:"Vereinbare mit deinen Eltern ein Stopp-Wort für solche Momente."},
+ e:{tip:"Druck erzeugt Gegendruck. Brechen Sie bei Eskalation ab. Ihr Kind geht 20 Minuten ohne Handy nach draussen, das Gespräch folgt in Ruhe, etwa beim Abendessen.",step:"Fragen Sie in einem ruhigen Moment: «Was können wir tun, damit es morgen ein klein wenig leichter wird?»"}},
+T12:{t:"Prüfungsangst und Anker",v:"cnBYDfv0SrQ",g:"n12",th:12,
+ s:{tip:"Such dir eine Figur, ein Tier oder ein Vorbild, das dir Kraft und Ruhe gibt. Ein kleiner Gegenstand dazu kommt ins Etui. Ein Blick darauf erinnert dich in der Prüfung an dieses Gefühl.",step:"Wähle heute deinen Anker und leg ihn ins Etui."},
+ e:{tip:"Suchen Sie gemeinsam eine Figur oder ein Vorbild, das Ihrem Kind Kraft gibt, und ein kleines Symbol dafür, das ins Etui passt.",step:"Fragen Sie Ihr Kind: «Wer oder was gibt dir Ruhe und Mut?»"}},
+T13:{t:"Kino-Prinzip gegen Müllzeit",v:"Uu1XMeTqa6k",g:"n13",th:13,
+ s:{tip:"Müllzeit ist die Zeit, in der du weder lernst noch frei hast. Dagegen hilft eine feste Startzeit wie im Kino. Der Film beginnt um 14 Uhr, darüber wird nicht verhandelt.",step:"Leg deine Kino-Startzeit für morgen fest und stell einen Wecker."},
+ e:{tip:"Gegen stundenlanges Hinauszögern hilft eine feste Startzeit, über die nicht verhandelt wird. Eine echte Pause ist kurz und aktiv.",step:"Vereinbaren Sie gemeinsam eine feste Startzeit für die Hausaufgaben."}},
+T14:{t:"Mach es anders",v:"LSL-uVkvJhI",g:"n14",th:14,
+ s:{tip:"Wenn etwas nach dem dritten Versuch nicht klappt, bringt derselbe Versuch ein viertes Mal wenig. Ändere eine Sache: den Ort, die Methode, die Reihenfolge oder die Person, die du fragst.",step:"Lerne heute an einem anderen Platz oder mit einer anderen Methode als sonst."},
+ e:{tip:"Streit läuft oft nach festem Drehbuch. Ändern Sie Ihren Teil: ein Zettel statt Worte, Flüstern statt Schreien, ein anderer Ort.",step:"Wenn die alte Platte startet, halten Sie inne und tun Sie etwas Unerwartetes."}},
+T15:{t:"Noch nicht",v:"-OPw8u6Som8",g:"n15",th:15,
+ s:{tip:"Häng an «Ich kann das nicht» das Wort «noch» an. Fähigkeiten wachsen durch Üben, und Fehler zeigen dir, wo du weitermachst.",step:"Schreib einen Satz auf, der mit «Ich kann … noch nicht, aber …» beginnt."},
+ e:{tip:"Ergänzen Sie «Ich kann das nicht» ruhig mit «… noch nicht». Das nimmt Druck und lenkt den Blick auf den Fortschritt.",step:"Achten Sie heute auf ein «Ich kann das nicht» und ergänzen Sie das «noch»."}},
+T16:{t:"Die 2. Oberstufe",v:"5L_nEm0KPZI",th:16,only:"e",
+ e:{tip:"Die 2. Oberstufe ist oft das intensivste Jahr. Berufswahl und steigende Anforderungen treffen auf schwankende Motivation. Das ist in dieser Phase normal.",step:"Schauen Sie das Video und wählen Sie ein einziges Thema aus der Sammlung."}},
+N1:{t:"Prüfungsvorbereitung",
+ s:{tip:"Plane vom Prüfungstag rückwärts. Verteile den Stoff auf mehrere kurze Einheiten, damit der Vorabend frei bleibt. Jede Einheit endet mit Abrufen bei geschlossenem Buch. Am Vorabend wiederholst du nur noch, packst das Material und gehst früh schlafen.",step:"Trag die nächste Prüfung ein und setz drei Lerntermine davor."},
+ e:{tip:"Helfen Sie beim Rückwärtsplanen und fragen Sie nach dem Plan. Lernen muss Ihr Kind selbst. Mehrere kurze Einheiten bringen mehr als ein langer Abend.",step:"Fragen Sie: «Wann ist die nächste Prüfung und an welchen Tagen lernst du dafür?»"}},
+N2:{t:"Pausen und Pomodoro",g:"n16",
+ s:{tip:"Mach die Pause, bevor du müde bist. Lerne 15 bis 25 Minuten, dann stehst du 3 bis 5 Minuten auf, trinkst etwas und bewegst dich. Das Handy bleibt in der Pause weg.",step:"Stell den Timer auf 20 Minuten, danach 5 Minuten Bewegung."},
+ e:{tip:"Kurze aktive Pausen vor der Ermüdung halten die Lernzeit wirksam. Eine Pause am Handy bringt meist wenig Erholung.",step:"Erinnern Sie nach 20 Minuten an eine kurze Pause ohne Handy."}},
+N3:{t:"Wochenplan und Hausaufgaben",
+ s:{tip:"Trag einmal pro Woche alle Prüfungen, Abgaben und Trainings in einen Plan ein. Leg feste Lernzeiten fest und pack die Tasche am Abend.",step:"Schreib heute alle Termine dieser Woche auf ein Blatt."},
+ e:{tip:"Ein gemeinsamer Blick auf die Woche am Sonntag schafft Übersicht. Ihr Kind führt den Plan, Sie fragen nach.",step:"Nehmen Sie sich am Sonntag 10 Minuten für den Wochenblick."}}
+};
+
+/* Schnellweg. Antwort: [Text, Ziel]. Ziel = Liste von Themen (erstes ist Hauptthema), "HELP" oder ["HELP",Thema]. */
+const Q1=[
+ {ic:"📚",s:"Ich lerne viel, aber die Noten stimmen nicht.",e:"Mein Kind lernt viel, aber die Noten stimmen nicht.",next:"A"},
+ {ic:"🛋️",s:"Ich kann mich kaum motivieren.",e:"Mein Kind kann sich kaum motivieren.",next:"B"},
+ {ic:"🎯",s:"Ich kann mich schlecht konzentrieren.",e:"Mein Kind kann sich schlecht konzentrieren.",next:"C"},
+ {ic:"😰",s:"Prüfungen machen mir Angst.",e:"Prüfungen machen meinem Kind Angst.",next:"D"},
+ {ic:"🗂️",s:"Mir fehlt der Überblick.",e:"Meinem Kind fehlt der Überblick.",next:"E"},
+ {ic:"💥",s:"Zu Hause gibt es Streit ums Lernen.",e:"Zu Hause gibt es Streit ums Lernen.",next:"F"},
+ {ic:"🧠",e:"Ich will verstehen, warum mein Teenager so tickt.",res:["T5","T15"]},
+ {ic:"🧭",e:"Mein Kind ist in der 2. Oberstufe.",res:["T16","T9"]},
+ {ic:"🌧️",s:"Mir geht es im Moment allgemein nicht gut.",e:"Meinem Kind geht es im Moment allgemein nicht gut.",res:"HELP"},
+ {ic:"❓",s:"Ich will einfach wissen, was Lerncoaching ist.",e:"Ich möchte wissen, was Lerncoaching ist.",res:["T1"]}
+];
+const Q2={
+A:{s:{q:"Wie lernst du meistens?",o:[["Ich lese den Stoff durch und markiere.",["T3","N1"]],["Wörtli bleiben einfach nicht hängen.",["T6","T3"]],["Ich mache in Prüfungen Fehler und verstehe nicht, warum.",["T7","T3"]],["Ich lerne meist erst am Abend vorher.",["N1","N3"]]]},
+   e:{q:"Wie lernt Ihr Kind meistens?",o:[["Es liest den Stoff durch und markiert.",["T3","N1"]],["Wörtli bleiben einfach nicht hängen.",["T6","T3"]],["Es macht in Prüfungen Fehler und versteht nicht, warum.",["T7","T3"]],["Es lernt meist erst am Abend vorher.",["N1","N3"]]]}},
+B:{s:{q:"Was passt am ehesten?",o:[["Ich schiebe den Start immer hinaus.",["T13","T5"]],["Ich denke schnell «Ich kann das sowieso nicht».",["T15","T8"]],["Mir reicht meine Note, anderen reicht sie nicht.",["T9"]],["Nach kurzer Zeit ist die Energie weg.",["N2","T4"]]]},
+   e:{q:"Was passt am ehesten?",o:[["Mein Kind schiebt den Start immer hinaus.",["T13","T5"]],["Es sagt schnell «Ich kann das sowieso nicht».",["T15","T8"]],["Ihm reicht die Note, mir reicht sie nicht.",["T9"]],["Nach kurzer Zeit ist die Energie weg.",["N2","T4"]]]}},
+C:{s:{q:"Was lenkt dich am meisten ab?",o:[["Das Handy.",["T2"]],["Meine Gedanken schweifen ständig ab.",["T4","N2"]],["Nach 20 Minuten ist die Luft draussen.",["N2","T4"]],["Ich bin beim Lernen oft müde.",["T2","N2"]]]},
+   e:{q:"Was lenkt Ihr Kind am meisten ab?",o:[["Das Handy.",["T2"]],["Die Gedanken schweifen ständig ab.",["T4","N2"]],["Nach 20 Minuten ist die Luft draussen.",["N2","T4"]],["Es ist beim Lernen oft müde.",["T2","N2"]]]}},
+D:{s:{q:"Wann ist die Angst am stärksten?",o:[["In der Prüfung ist der Kopf leer, obwohl ich gelernt habe.",["T12","T3"]],["Schon Tage vorher, ich fühle mich nie bereit.",["N1","T12"]],["Ich habe Angst vor der Note und den Reaktionen.",["T9","T15"]],["Die Angst ist so stark, dass ich schlecht schlafe oder nicht in die Schule will.",["HELP","T12"]]]},
+   e:{q:"Wann ist die Angst am stärksten?",o:[["In der Prüfung ist der Kopf leer, obwohl gelernt wurde.",["T12","T3"]],["Schon Tage vorher, mein Kind fühlt sich nie bereit.",["N1","T12"]],["Es hat Angst vor der Note und den Reaktionen.",["T9","T15"]],["Die Angst ist so stark, dass es schlecht schläft oder nicht in die Schule will.",["HELP","T12"]]]}},
+E:{s:{q:"Wo fehlt der Überblick?",o:[["Ich vergesse Hausaufgaben oder Termine.",["N3"]],["Vor Prüfungen weiss ich nicht, wo ich anfangen soll.",["N1","N3"]],["Ich sitze lange da und es kommt wenig heraus.",["T13","N2"]]]},
+   e:{q:"Wo fehlt der Überblick?",o:[["Mein Kind vergisst Hausaufgaben oder Termine.",["N3"]],["Vor Prüfungen weiss es nicht, wo es anfangen soll.",["N1","N3"]],["Es sitzt lange da und es kommt wenig heraus.",["T13","N2"]]]}},
+F:{s:{q:"Was beschreibt den Streit am besten?",o:[["Meine Eltern kontrollieren und geben ständig Tipps.",["T10","T9"]],["Es wird regelmässig laut.",["T11"]],["Es ist jedes Mal derselbe Streit.",["T14","T11"]],["Der Streit belastet mich stark, auch sonst im Alltag.","HELP"]]},
+   e:{q:"Was beschreibt den Streit am besten?",o:[["Jeder Hausaufgabenstart ist ein Kampf.",["T13","T11"]],["Es eskaliert regelmässig.",["T11","T10"]],["Ich rede und rede, es ändert sich nichts.",["T14","T10"]],["Ich sehe fast nur noch, was nicht klappt.",["T8"]],["Mein Kind ist zufrieden, ich bin es nicht.",["T9"]],["Die Situation belastet unsere Familie stark.","HELP"]]}}
+};
+
+/* Lern-Check: [Text Lernende, Text Eltern, Themen]. "HELP" = Hinweis auf Hilfe. */
+const CHECK=[
+ ["Ich lerne vor allem, indem ich den Stoff durchlese.","Mein Kind lernt vor allem, indem es den Stoff durchliest.",["T3"]],
+ ["Wörtli lernen dauert bei mir ewig.","Wörtli lernen dauert bei meinem Kind ewig.",["T6"]],
+ ["Nach einer Prüfung schaue ich meine Fehler kaum an.","Nach einer Prüfung schaut mein Kind die Fehler kaum an.",["T7"]],
+ ["Ich beginne meistens erst kurz vor der Prüfung.","Mein Kind beginnt meistens erst kurz vor der Prüfung.",["N1"]],
+ ["Ich weiss oft nicht, was diese Woche alles ansteht.","Mein Kind weiss oft nicht, was diese Woche alles ansteht.",["N3"]],
+ ["Bis ich wirklich anfange, vergeht viel Zeit.","Bis mein Kind wirklich anfängt, vergeht viel Zeit.",["T13"]],
+ ["Beim Lernen liegt mein Handy in Reichweite.","Beim Lernen liegt das Handy meines Kindes in Reichweite.",["T2"]],
+ ["Meine Gedanken sind beim Lernen schnell woanders.","Die Gedanken meines Kindes sind beim Lernen schnell woanders.",["T4"]],
+ ["Ich lerne lange am Stück ohne Pause.","Mein Kind lernt lange am Stück ohne Pause.",["N2"]],
+ ["Bei schwierigen Aufgaben gebe ich schnell auf.","Bei schwierigen Aufgaben gibt mein Kind schnell auf.",["T15"]],
+ ["In Prüfungen weiss ich plötzlich nichts mehr.","In Prüfungen weiss mein Kind plötzlich nichts mehr.",["T12"]],
+ ["Wegen des Lernens gibt es zu Hause oft Streit.","Wegen des Lernens gibt es zu Hause oft Streit.",["T11"]],
+ ["Schule und Lernen belasten mich so, dass es mir oft schlecht geht.","Schule und Lernen belasten mein Kind so, dass es ihm oft schlecht geht.","HELP"],
+ [null,"Ich sehe im Moment vor allem, was nicht klappt.",["T8"]]
+];
+const SCALE=[["Stimmt genau",3],["Stimmt eher",2],["Stimmt eher nicht",1],["Stimmt nicht",0]];
+
+
+let first=true;
+function toTop(){const r=host.getBoundingClientRect(); if(r.top<0) window.scrollBy(0,r.top-12);}
+
+
+(function(){
+const app=root.getElementById('app');
+let role=null, hist=[], ans=[];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const du=()=>role==='s';
+const img=k=>(typeof IMG!=='undefined'&&IMG[k])||null;
+
+function show(html,push){ if(push!==false)hist.push(html); app.innerHTML=html; toTop(); const h=app.querySelector('h2');if(h&&!first){h.tabIndex=-1;h.focus({preventScroll:true});} first=false; }
+function back(){ if(hist.length>1){hist.pop(); show(hist[hist.length-1],false);} }
+const backBtn=()=>hist.length?'<button class="back" data-a="back">Zurück</button>':'';
+const steps=n=>'<div class="steps">'+[1,2,3].map(i=>'<i'+(i<=n?' class="on"':'')+'></i>').join('')+'</div>';
+
+function start(){ role=null;hist=[];ans=[];
+ show(`<h2>Lerncoaching OGW</h2>
+ <p><b>Strategien für mehr Erfolg und weniger Stress</b></p>
+ <p>Die Oberstufe ist eine intensive Zeit. Die Anforderungen steigen, die Berufswahl steht an, und Themen wie Motivation, Handynutzung oder Prüfungsangst sorgen zu Hause oft für dicke Luft.</p>
+ <p>Wir Lerncoaches unterstützen Sie und Ihr Kind in dieser Phase mit praktischen Lösungen, die im Alltag funktionieren. Der Wegweiser stellt ein paar Fragen und zeigt danach die Tipps, Kurzvideos und Grafiken, die zu Ihrer Situation passen.</p>
+ <p>Für Schülerinnen und Schüler: Der Wegweiser ist auch für dich gedacht. Probier ihn selbst aus.</p>
+ <p class="note">Ihre Lerncoaches der OGW · Der Wegweiser ist anonym und speichert nichts.</p>
+ <h3>Wer nutzt den Wegweiser?</h3>
+ <div class="opts">
+ <button class="opt" data-a="role" data-v="s"><span class="ic">🎒</span><span>Ich bin Schülerin oder Schüler<small>Tipps fürs eigene Lernen</small></span></button>
+ <button class="opt" data-a="role" data-v="e"><span class="ic">👪</span><span>Ich bin Mutter, Vater oder Bezugsperson<small>Tipps für die Begleitung zu Hause</small></span></button>
+ </div>`);}
+
+function way(){ show(`${backBtn()}<h2>Welcher Weg passt?</h2>
+ <div class="opts">
+ <button class="opt" data-a="quick"><span class="ic">⚡</span><span>Schnellweg<small>${du()?'Du hast':'Sie haben'} ein bestimmtes Problem. 2 Fragen, etwa 1 Minute.</small></span></button>
+ <button class="opt" data-a="check"><span class="ic">🔍</span><span>Lern-Check<small>${du()?'Du willst':'Sie wollen'} einen Überblick. ${du()?13:14} Aussagen, etwa 4 Minuten.</small></span></button>
+ <button class="opt" data-a="all"><span class="ic">📋</span><span>Alle Themen ansehen<small>Zum Stöbern, ohne Fragen.</small></span></button>
+ </div>`);}
+
+function quick(){ const o=Q1.map((q,i)=>q[role]?`<button class="opt" data-a="q1" data-v="${i}"><span class="ic">${q.ic}</span><span>${esc(q[role])}</span></button>`:'').join('');
+ show(`${backBtn()}${steps(1)}<h2>Wo drückt der Schuh?</h2><p class="lead">${du()?'Wähle, was am ehesten passt.':'Wählen Sie, was am ehesten passt.'}</p><div class="opts">${o}</div>`);}
+
+function q2(id){ const q=Q2[id][role];
+ show(`${backBtn()}${steps(2)}<h2>${esc(q.q)}</h2><div class="opts">${q.o.map((x,i)=>`<button class="opt" data-a="q2" data-v="${id}:${i}"><span>${esc(x[0])}</span></button>`).join('')}</div>`);}
+
+function resolve(target){ let help=false, ids=[];
+ if(target==='HELP')help=true; else for(const x of target){ if(x==='HELP')help=true; else ids.push(x);}
+ ids=ids.filter(id=>T[id]&&T[id][role]);
+ result(ids,help); }
+
+function helpBox(){ return du()?`<div class="help"><h4>Damit musst du nicht allein bleiben</h4>
+ <p>Was du beschreibst, ist mehr als ein Lernproblem. Hol dir jemanden dazu.</p><ul>
+ <li>Sprich mit deiner Klassenlehrperson oder einer Lehrperson, der du vertraust.</li>
+ <li>Die <a href="${LINK_SSA}" target="_blank" rel="noopener">Schulsozialarbeit</a> hört dir zu, unverbindlich und vertraulich.</li>
+ <li>Telefon <a href="tel:147">147</a> von Pro Juventute ist rund um die Uhr da, kostenlos und vertraulich. Schreiben geht auch, die Wege stehen auf <a href="https://www.147.ch" target="_blank" rel="noopener">147.ch</a>.</li></ul></div>`
+ :`<div class="help"><h4>Holen Sie sich Unterstützung</h4>
+ <p>Was Sie beschreiben, geht über das Lernen hinaus. Unterstützung zu holen ist in dieser Lage ein sinnvoller Schritt.</p><ul>
+ <li>Suchen Sie das Gespräch mit der Klassenlehrperson.</li>
+ <li>Die <a href="${LINK_SSA}" target="_blank" rel="noopener">Schulsozialarbeit</a> berät auch Eltern, unverbindlich und vertraulich.</li>
+ <li>Für Ihr Kind: Telefon <a href="tel:147">147</a> von Pro Juventute, rund um die Uhr, kostenlos und vertraulich (<a href="https://www.147.ch" target="_blank" rel="noopener">147.ch</a>).</li></ul></div>`;}
+
+function topic(id,main){ const t=T[id], c=t[role]; if(!c)return'';
+ const th=t.th&&img('thumb'+t.th);
+ let h=`<div class="tag">${main?(du()?'Dein Thema':'Ihr Thema'):'Thema'}</div><h4>${esc(t.t)}</h4><p style="margin-top:8px">${esc(c.tip)}</p>
+ <div class="step"><b>${du()?'Dein erster Schritt heute':'Ihr erster Schritt heute'}</b>${esc(c.step)}</div>`;
+ if(t.prompt)h+=`<p class="note">${du()?'Der Lerncoach-Prompt zum Kopieren:':'Der Lerncoach-Prompt für Ihr Kind zum Kopieren:'}</p><pre id="pr">${esc(PROMPT)}</pre><button class="btn ghost" data-a="copy">Prompt kopieren</button>`;
+ if(t.g&&img(t.g))h+=`<button class="gfx" data-a="zoom" data-v="${t.g}" aria-label="Grafik vergrössern"><img src="${img(t.g)}" alt="Infografik zum Thema ${esc(t.t)}"></button><p class="note">${du()?'Die Grafik spricht deine Eltern an. Der Inhalt gilt genauso für dich. Antippen zum Vergrössern.':'Antippen zum Vergrössern.'}</p>`;
+ if(t.v)h+=`<a class="vid" href="https://youtu.be/${t.v}" target="_blank" rel="noopener" aria-label="Video «${esc(t.t)}» auf YouTube ansehen">${th?`<img src="${th}" alt="">`:''}<span class="play"><span></span></span><span class="cap">Kurzes Video ansehen (YouTube)</span></a>`;
+ if(id==='T16')h+=`<p class="note"><a href="${PLAYLIST}" target="_blank" rel="noopener">Alle Videos in der YouTube-Playlist</a></p>`;
+ if(t.x)h+=`<p class="note">${esc(t.x)}</p>`;
+ return h; }
+
+function coaching(){ return `<h3>Persönliches Lerncoaching</h3><div class="card">
+ <p>${du()?'Wenn die Tipps nicht reichen, schauen wir deine Situation gemeinsam an.':'Wenn die Tipps nicht reichen, schauen wir die Situation gemeinsam mit Ihrem Kind an.'}</p><ol>
+ <li>${du()?'Sprich zuerst mit der Fachlehrperson, bei der es harzt. Oft findet sich dort schon eine Lösung.':'Ihr Kind spricht zuerst mit der Fachlehrperson, bei der es harzt. Oft findet sich dort schon eine Lösung.'}</li>
+ <li>Bei weiterem Bedarf empfiehlt die Lehrperson ein Lerncoaching.</li>
+ <li>Der Termin findet ausserhalb der Unterrichtszeit statt, dauert 30 bis 45 Minuten und ist vertraulich.</li></ol>
+ <p>${du()?'Du kannst die Lerncoaches auch direkt ansprechen.':'Sie können sich auch direkt über Pupil bei den Lerncoaches melden.'}</p></div>`;}
+
+function result(ids,help,good){ let h=backBtn()+steps(3)+`<h2>${help&&!ids.length?'Das ist jetzt wichtig':(du()?'Das passt zu dir':'Das passt zu Ihrer Situation')}</h2>`;
+ if(help)h+=helpBox();
+ if(good)h+=`<div class="card"><h4>${du()?'Du bist gut unterwegs':'Ihr Kind ist gut unterwegs'}</h4><p style="margin-top:8px">${du()?'In deinen Antworten zeigt sich kein grösseres Problem. Wenn du magst, stöbere in den Themen.':'In Ihren Antworten zeigt sich kein grösseres Problem. Wenn Sie mögen, stöbern Sie in den Themen.'}</p><button class="btn" data-a="all">Alle Themen ansehen</button></div>`;
+ if(ids.length){ if(help)h+=`<h3>${du()?'Wenn du magst, ein Lerntipp dazu':'Ein Lerntipp dazu'}</h3>`;
+  h+=`<div class="card main">${topic(ids[0],true)}</div>`;
+  if(ids.length>1){h+=`<h3>Das passt auch dazu</h3>`+ids.slice(1,3).map(id=>`<details><summary>${esc(T[id].t)}</summary><div class="in">${topic(id,false)}</div></details>`).join('');}}
+ h+=coaching()+`<div class="row"><button class="btn ghost" data-a="start">Nochmals von vorn</button><button class="btn ghost" data-a="all">Alle Themen</button></div>`;
+ show(h);}
+
+function all(){ const ids=Object.keys(T).filter(id=>T[id][role]);
+ show(`${backBtn()}<h2>Alle Themen</h2><p class="lead">${du()?'Tipp ein Thema an.':'Tippen Sie ein Thema an.'}</p><div class="list">${ids.map(id=>`<button data-a="one" data-v="${id}">${esc(T[id].t)}</button>`).join('')}</div>`);}
+
+function one(id){ show(`${backBtn()}<h2>${esc(T[id].t)}</h2><div class="card main">${topic(id,true)}</div>${coaching()}`);}
+
+/* Lern-Check */
+let items=[];
+function check(){ items=CHECK.map((c,i)=>({i,txt:c[du()?0:1],t:c[2]})).filter(x=>x.txt); ans=[]; checkQ(0,true);}
+function checkQ(n,push){ if(n>=items.length)return checkEnd();
+ const html=`<button class="back" data-a="cback">Zurück</button><p class="note">Aussage ${n+1} von ${items.length}</p>
+ <div class="steps">${items.map((_,i)=>'<i'+(i<=n?' class="on"':'')+'></i>').join('')}</div>
+ <h2 style="text-transform:none">${esc(items[n].txt)}</h2>
+ <div class="scale">${SCALE.map(s=>`<button data-a="cans" data-v="${n}:${s[1]}">${s[0]}</button>`).join('')}</div>`;
+ if(push)hist.push(html); else hist[hist.length-1]=html; app.innerHTML=html; toTop(); app.querySelector('h2').tabIndex=-1; app.querySelector('h2').focus({preventScroll:true}); }
+function checkEnd(){ let help=false; const sc=[];
+ items.forEach((it,n)=>{const v=ans[n]||0; if(it.t==='HELP'){ if(v>=2)help=true; } else if(v>=2) sc.push({n,v,t:it.t});});
+ sc.sort((a,b)=>b.v-a.v||a.n-b.n);
+ const ids=[]; for(const s of sc){ for(const id of s.t){ if(ids.indexOf(id)<0&&T[id][role])ids.push(id);} }
+ result(ids.slice(0,3),help,!ids.length&&!help);}
+
+app.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b)return; const a=b.dataset.a,v=b.dataset.v;
+ if(a==='role'){role=v;way();}
+ else if(a==='quick')quick(); else if(a==='check')check(); else if(a==='all')all(); else if(a==='start')start();
+ else if(a==='back')back();
+ else if(a==='q1'){const q=Q1[+v]; q.next?q2(q.next):resolve(q.res);}
+ else if(a==='q2'){const p=v.split(':'); resolve(Q2[p[0]][role].o[+p[1]][1]);}
+ else if(a==='one')one(v);
+ else if(a==='cans'){const p=v.split(':'); ans[+p[0]]=+p[1]; checkQ(+p[0]+1,false);}
+ else if(a==='cback'){const m=app.querySelector('[data-a=cans]'); const n=m?+m.dataset.v.split(':')[0]:0; if(n>0)checkQ(n-1,false); else back();}
+ else if(a==='zoom'){const lb=root.getElementById('lb'); lb.querySelector('img').src=img(v); lb.classList.add('on'); lb.querySelector('button').focus();}
+ else if(a==='copy'){const done=()=>{b.textContent='Kopiert';setTimeout(()=>b.textContent='Prompt kopieren',2000);};
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(PROMPT).then(done,sel); else sel();
+   function sel(){const r=document.createRange();r.selectNodeContents(root.getElementById('pr'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');done();}catch(_){b.textContent='Text ist markiert, bitte kopieren';}}}
+});
+const lb=root.getElementById('lb'); const closeLb=()=>lb.classList.remove('on');
+lb.addEventListener('click',closeLb); document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+root.getElementById('home').addEventListener('click',start);
+start();
+})();
+
+})();
+</script>
