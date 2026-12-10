@@ -229,12 +229,17 @@ if(typeof module!=="undefined")module.exports={T,Q1,Q2,CHECK,SCALE};
 <script>
 (function(){
 const app=document.getElementById('app');
+/* Eingebettet als iFrame: Höhe an die Seite melden, damit nur die Seite scrollt */
+const EMB=window.parent!==window; let firstShow=true;
+function sendH(){ if(EMB) parent.postMessage({lcw:'height',h:Math.ceil(document.body.getBoundingClientRect().height)},'*'); }
+function toTop(){ if(firstShow){firstShow=false;return;} if(EMB) parent.postMessage({lcw:'top'},'*'); else window.scrollTo(0,0); }
+if(EMB){ if(window.ResizeObserver) new ResizeObserver(sendH).observe(document.body); window.addEventListener('load',sendH); }
 let role=null, hist=[], ans=[];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const du=()=>role==='s';
 const img=k=>(typeof IMG!=='undefined'&&IMG[k])||null;
 
-function show(html,push){ if(push!==false)hist.push(html); app.innerHTML=html; window.scrollTo(0,0); const h=app.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});} }
+function show(html,push){ if(push!==false)hist.push(html); app.innerHTML=html; toTop(); sendH(); const h=app.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});} }
 function back(){ if(hist.length>1){hist.pop(); show(hist[hist.length-1],false);} }
 const backBtn=()=>hist.length?'<button class="back" data-a="back">Zurück</button>':'';
 const steps=n=>'<div class="steps">'+[1,2,3].map(i=>'<i'+(i<=n?' class="on"':'')+'></i>').join('')+'</div>';
@@ -321,7 +326,7 @@ function checkQ(n,push){ if(n>=items.length)return checkEnd();
  <div class="steps">${items.map((_,i)=>'<i'+(i<=n?' class="on"':'')+'></i>').join('')}</div>
  <h1 style="text-transform:none">${esc(items[n].txt)}</h1>
  <div class="scale">${SCALE.map(s=>`<button data-a="cans" data-v="${n}:${s[1]}">${s[0]}</button>`).join('')}</div>`;
- if(push)hist.push(html); else hist[hist.length-1]=html; app.innerHTML=html; window.scrollTo(0,0); app.querySelector('h1').tabIndex=-1; app.querySelector('h1').focus({preventScroll:true}); }
+ if(push)hist.push(html); else hist[hist.length-1]=html; app.innerHTML=html; toTop(); sendH(); app.querySelector('h1').tabIndex=-1; app.querySelector('h1').focus({preventScroll:true}); }
 function checkEnd(){ let help=false; const sc=[];
  items.forEach((it,n)=>{const v=ans[n]||0; if(it.t==='HELP'){ if(v>=2)help=true; } else if(v>=2) sc.push({n,v,t:it.t});});
  sc.sort((a,b)=>b.v-a.v||a.n-b.n);
@@ -337,6 +342,7 @@ app.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b)re
  else if(a==='one')one(v);
  else if(a==='cans'){const p=v.split(':'); ans[+p[0]]=+p[1]; checkQ(+p[0]+1,false);}
  else if(a==='cback'){const m=app.querySelector('[data-a=cans]'); const n=m?+m.dataset.v.split(':')[0]:0; if(n>0)checkQ(n-1,false); else back();}
+ else if(a==='zoom'&&EMB){window.open(img(v),'_blank','noopener');}
  else if(a==='zoom'){const lb=document.getElementById('lb'); lb.querySelector('img').src=img(v); lb.classList.add('on'); lb.querySelector('button').focus();}
  else if(a==='copy'){const done=()=>{b.textContent='Kopiert';setTimeout(()=>b.textContent='Prompt kopieren',2000);};
    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(PROMPT).then(done,sel); else sel();
