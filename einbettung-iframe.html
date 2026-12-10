@@ -1,13 +1,2 @@
-<!-- Lerncoaching-Wegweiser OGW: iFrame mit automatischer Höhe. Die Seite scrollt, der iFrame nicht. -->
-<iframe id="lcw-frame" src="https://reneluechinger.github.io/lerncoachingogw/" title="Lerncoaching-Wegweiser OGW" width="100%" height="900" scrolling="no" style="border:0;display:block;width:100%;height:900px;overflow:hidden;"></iframe>
-<script>
-(function(){
-  var frame=document.getElementById('lcw-frame');
-  var herkunft='https://reneluechinger.github.io';
-  window.addEventListener('message',function(e){
-    if(e.origin!==herkunft||e.source!==frame.contentWindow||!e.data||typeof e.data!=='object')return;
-    if(e.data.lcw==='height'&&e.data.h>200){frame.style.height=e.data.h+'px';}
-    if(e.data.lcw==='top'){var r=frame.getBoundingClientRect();if(r.top<0)window.scrollBy(0,r.top-12);}
-  });
-})();
-</script>
+<!-- Lerncoaching-Wegweiser OGW: iFrame mit fester Höhe. Der Wegweiser scrollt im iFrame (eigener, gut sichtbarer Scrollbalken). -->
+<iframe src="https://reneluechinger.github.io/lerncoachingogw/" title="Lerncoaching-Wegweiser OGW" width="100%" height="900" style="border:0;display:block;width:100%;height:900px;"></iframe>
