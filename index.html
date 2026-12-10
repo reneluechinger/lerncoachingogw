@@ -66,7 +66,8 @@ html{scrollbar-color:#1f5a66 #ebe1c8;scrollbar-width:auto}
 ::-webkit-scrollbar-thumb:hover{background:#163f48}
 header{position:sticky;top:0;z-index:5}
 #more{display:none;position:fixed;left:0;right:14px;bottom:0;height:64px;pointer-events:none;z-index:4;background:linear-gradient(rgba(247,241,227,0),#f7f1e3 70%);justify-content:center;align-items:flex-end;padding-bottom:8px}
-#more span{background:var(--petrol);color:#fff;font-size:.8rem;font-weight:700;padding:4px 12px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#more button{pointer-events:auto;cursor:pointer;border:0;font:inherit;background:var(--petrol);color:#fff;font-size:.85rem;font-weight:700;padding:7px 16px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#more button:hover{background:#163f48}
 .emb #more.on{display:flex}
 pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:.9rem;margin:8px 0}
 .scale{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px}
@@ -117,7 +118,7 @@ footer li{margin:0 0 6px 20px}
 <li>Grafiken und Vorschaubilder: erstellt mit Gemini (Google, 2026).</li>
 </ul></div></details>
 </footer>
-<div id="more" aria-hidden="true"><span>Weiter unten ↓</span></div>
+<div id="more"><button type="button" id="morebtn">Weiter unten ↓</button></div>
 <div id="lb" role="dialog" aria-label="Grafik gross"><button type="button">Schliessen</button><img alt=""></div>
 
 <script id="data">
@@ -247,6 +248,7 @@ if(EMB){ if(window.ResizeObserver) new ResizeObserver(sendH).observe(document.bo
 /* Hinweis «weiter unten», solange es im Fenster noch etwas zu sehen gibt */
 const more=document.getElementById('more');
 function checkMore(){ if(!more)return; const rest=document.documentElement.scrollHeight-(window.scrollY+window.innerHeight); more.classList.toggle('on', rest>40); }
+if(more) document.getElementById('morebtn').addEventListener('click',()=>window.scrollBy({top:Math.round(window.innerHeight*0.7),behavior:'smooth'}));
 window.addEventListener('scroll',checkMore,{passive:true}); window.addEventListener('resize',checkMore);
 if(window.ResizeObserver) new ResizeObserver(checkMore).observe(document.body);
 let role=null, hist=[], ans=[];
