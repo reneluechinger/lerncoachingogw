@@ -28,3 +28,5 @@ Stil und Skript laufen in einem Shadow DOM. Sie verändern die umgebende Seite n
 
 - Externe Links (YouTube, schule-widnau.ch, 147.ch) öffnen erst beim Anklicken.
 - Keine Cookies, kein Tracking, keine Formulardaten.
+
+© 2026 René Lüchinger
